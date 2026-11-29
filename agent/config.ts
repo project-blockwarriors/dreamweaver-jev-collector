@@ -7,7 +7,7 @@ export const config = {
   collector: {
     // Skip a source when the opponent stands this close to it.
     crowdedCells: 5,
-    // EXPERIMENT SWITCH. false: the plain Collector trusts Ward and its route, and banks regardless.
+    // EXPERIMENT SWITCH. false: the plain Collector trusts Ward and its route, and heads for the shrine regardless.
     // true: with Ward down and the opponent close, it walls off or steps away before banking.
     evadeWhenExposed: false,
     // Carrying crystals with Ward down and the opponent this close counts as exposed.

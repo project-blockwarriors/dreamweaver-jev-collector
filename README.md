@@ -14,7 +14,7 @@ It is one of a pair. The other is [Jev Raider](https://github.com/project-blockw
 
 ## Where it tends to lose
 
-Ward takes five seconds to return. Disrupt takes three. An opponent that Disrupts twice in a row gets the second one through: the Collector loses a crystal and its delivery is interrupted. The plain Collector does nothing about this and banks anyway.
+Ward takes five seconds to return. Disrupt takes three. An opponent that Disrupts twice in a row can get the second one through: the Collector loses a crystal and its delivery is interrupted. The plain Collector does not plan for this. It keeps walking to the shrine and only reacts once the second Disrupt is already charging, with a last-moment wall that is often too late or not possible at close range.
 
 ## An experiment to run
 
@@ -34,6 +34,21 @@ In simulation the switch changed the result:
 | `evadeWhenExposed: true` | 464 | 406 | 7 of 8 | 2 |
 
 Eight three-minute games each: seeds 701, 809, 907 and 1009, both sides. These are grid simulations with no model calls, so each bot played its first-choice option every time. They are not Minecraft matches and they do not measure Jev.
+
+## On the real arena
+
+Two three-minute Minecraft matches with live Jev calls, one with each agent on each side. Dream Relay 0.6, seed 809.
+
+| Lime | Cyan | Score | Replay |
+| --- | --- | ---: | --- |
+| Jev Collector | Jev Raider | 240–225 | [Watch](https://mcpanel.blockwarriors.ai/dreamweaver/?replay=strategy-matchup-20261129-0#Arena) |
+| Jev Raider | Jev Collector | 245–240 | [Watch](https://mcpanel.blockwarriors.ai/dreamweaver/?replay=strategy-matchup-20261129-1#Arena) |
+
+The Collector made twelve two-crystal deliveries in each game: 240 points both times. It lost no crystals. The Raider started three Disrupts in total, and the Collector blocked all three: two with Ward, one with a wall (first replay, 1:02 and 1:06).
+
+It lost the second game by five points because the Raider banked three 35-point loads from the north cache, which the Collector never took.
+
+Open **Bot decisions** under a replay to see what Jev answered for each side. Two games do not show which strategy is stronger.
 
 ## What Jev decides, and what code decides
 
