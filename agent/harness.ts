@@ -14,6 +14,8 @@ export class Harness {
   tick = 0;
   lastTrace = -100;
   choice: { id: string; until: number } | null = null;
+  /** Tick at which the best option first became an interrupt (danger or a short opening). */
+  alertSince: number | null = null;
   plan: { value: Plan; until: number } | null = null;
   constructor(settings: Config = config, now?: () => number) {
     this.settings = settings;
@@ -34,6 +36,7 @@ export class Harness {
       this.intent = null;
       this.choice = null;
       this.plan = null;
+      this.alertSince = null;
       this.lastTrace = -100;
     }
     this.tick = o.tick;
@@ -43,9 +46,19 @@ export class Harness {
     if (this.choice && this.choice.until <= o.tick) this.choice = null;
     const choices = skills(o, this.memory, this.settings, this.plan?.value ?? null).slice(0, 12);
     const emergency = reflex(o);
+    // An interrupt option ends the committed route. Model advice requested before the alert began is
+    // advice about a different situation, so it waits for a fresh answer.
+    const alert = !!choices[0]?.interrupt;
+    if (!alert) this.alertSince = null;
+    else this.alertSince ??= o.tick;
+    const current =
+      !alert || (!!this.choice && this.choice.until - this.settings.jev.choiceTicks >= this.alertSince!);
     const chosen =
-      this.settings.mode !== 'scripted' && this.choice ? choices.find((s) => s.id === this.choice!.id) : null;
+      this.settings.mode !== 'scripted' && this.choice && current
+        ? choices.find((s) => s.id === this.choice!.id)
+        : null;
     const committed =
+      !alert &&
       this.intent &&
       this.intent.until > o.tick &&
       this.intent.cargo === o.self.cargo &&

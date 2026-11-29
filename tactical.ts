@@ -24,7 +24,8 @@ const free = (o: Observation, x: number, z: number) =>
   x >= 0 && x <= 24 && z >= 0 && z <= 24 && !o.blocks.some((b) => b.x === x && b.z === z && b.until > o.tick);
 export const threatened = (o: Observation) =>
   o.self.x === o.hazard.x && o.hazard.activeUntil > o.tick && o.hazard.warnUntil - o.tick <= 16;
-function pulseClear(o: Observation) {
+/** True when no wall stands between us and the opponent. Disrupt needs this line to be clear. */
+export function pulseClear(o: Observation) {
   const a = o.self,
     b = o.opponent,
     n = Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z));

@@ -1,6 +1,8 @@
-# Working on this team's agent
+# Jev Collector
 
-Read README.md, then agent/config.ts and agent/strategy.ts. Your job is to improve the submitted agent, not the organizer's server.
+Read `README.md` first: it states the strategy this agent must keep. Then read `agent/strategy.ts` and `agent/config.ts`. This agent collects and banks; it must never gain an attack option.
+
+Your job is to improve the submitted agent, not the organizer's server.
 
 - The team owns the whole harness: skills, memory, prompts, scheduling, pathfinding and fallback. The reference skill set is not a competition restriction.
 - Start each iteration with one measurable hypothesis. Add a focused regression test, run npm run check, then compare immutable revisions on the same opponent/seed/both seats. Use held-out seeds after tuning.

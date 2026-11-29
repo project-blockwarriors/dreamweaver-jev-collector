@@ -158,6 +158,8 @@ test('0.6 motor collects two-crystal flank supplies and prompts use the observed
   assert.equal(a.dz, 0);
   o.self.cargo = 2;
   assert.match(question(o).questions.tactic.criteria.bank, /10\/20\/35/);
+  // With two crystals the Collector simply banks; it asks Jev while there is still a choice to make.
+  o.self.cargo = 1;
   const h = new Harness(settings('jev'), () => 0);
   const r = h.step(o).requests[0] as any;
   assert.match(r.questions.skill.instructions, /10\/20\/35/);

@@ -22,7 +22,7 @@ export function tacticQuestion(o: Observation, memory: Memory, plan: Plan | null
     questions: {
       skill: {
         type: 'choice',
-        instructions: `Win Dream Relay by banking more points than the house. Pick a feasible skill for the next half-second. Bank 1/2/3 crystals for 10/20/${30 + (o.beacon.fullLoadBonus ?? 0)} points after a stationary ${o.beacon.depositTicks ?? 24}-tick channel. Read source yield and refill from the observation. Compare refill times, source races, travel and remaining time. Damage has no points. Avoid idle waiting and aimless chasing. The code handles immediate defense; a plan is advice. 20 ticks = 1 second.`,
+        instructions: `You play the Collector in Dream Relay: win on steady banked points and never fight. Pick one option for the next half-second. Bank 1/2/3 crystals for 10/20/${30 + (o.beacon.fullLoadBonus ?? 0)} points by standing still at the shrine for ${o.beacon.depositTicks ?? 24} ticks. Bank every flank harvest of two; do not wait for a third. Choose the source that is near us and far from the opponent, because the opponent's Disrupt reaches 3 cells and spills a crystal. Ward blocks one Disrupt and then needs 5 seconds. When "evade" is offered, Ward is down and the opponent is close: prefer "cover" or "evade" over banking unless the match is nearly over. Damage scores nothing. 20 ticks = 1 second.`,
         criteria: Object.fromEntries(choices.map((s) => [s.id, s.description])),
       },
     },
